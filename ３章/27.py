@@ -21,8 +21,8 @@ for key in info:
     info[key] = re.sub(r"'{2,5}", "", info[key])
 
 for key in info:
-    info[key] = re.sub(r"\[\[(?!ファイル:)(?:[^|\]]*\|)?(.*?)\]\]", r"\1", info[key])        #(?:[^|\]]*\|)?は記事名|表示名だった時の記事名|の処理
-    #[[ファイル:~~~~|]]を消さないように
+    info[key] = re.sub(r"\[\[(?!ファイル:|Category:)(?:[^|\]]*\|)?(.*?)\]\]", r"\1", info[key])        #(?:[^|\]]*\|)?は記事名|表示名だった時の記事名|の処理
+    #[[ファイル:~~~~|]], [[Category:~~~~|]]を消さないように
 
 for key, value in info.items():
     print(key, ":", value)
