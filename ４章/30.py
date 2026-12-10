@@ -1,3 +1,6 @@
+import os
+os.makedirs('outputs', exist_ok=True)  # すでにあってもエラーにならない
+
 !pip install -U ginza ja-ginza
 
 import spacy
@@ -11,11 +14,10 @@ text = '''
 笛を吹き、羊と遊んで暮して来た。
 けれども邪悪に対しては、人一倍に敏感であった。
 '''
+
 doc = nlp(text)
 
-for t in doc:
-    print(t.i, t.text, t.lemma_, t.pos_, t.tag_, t.dep_, t.head.text, sep='\t')
-
-for t in doc:
-    if t.pos_ == "VERB":
-        print("t.text")
+with open('outputs/30.txt', 'w', encoding='utf-8') as f:
+    for t in doc:
+        if t.pos_ == "VERB":    #品詞が動詞だったら                
+          print(t.text,  file=f)     #表層系（そのまま）を出力
